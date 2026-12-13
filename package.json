@@ -8,6 +8,7 @@
     "build": "vite build --base ./"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },
