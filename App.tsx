@@ -2,9 +2,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import './styles.css'
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || ''
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || ''
-const API_BASE = SUPABASE_URL ? `${SUPABASE_URL.replace(/\\/$/, '')}/functions/v1` : ''
+// Client-safe Supabase configuration. Never place a service_role key here.
+const SUPABASE_URL = 'https://axednjikcambzbkxyqpp.supabase.co'
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Vysddy5_b0uZ3iKgnkDTIw_X5O1pBEd'
+const API_BASE = `${SUPABASE_URL.replace(/\/$/, '')}/functions/v1`
 const PRODUCTS_ENDPOINT = API_BASE ? `${API_BASE}/get-trx-products` : ''
 const CART_KEY = 'apple-store-malaysia-cart'
 const USER_KEY = 'apple-store-malaysia-user'
