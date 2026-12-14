@@ -1,4 +1,4 @@
-import { assertEquals } from "jsr:@std/assert@1";
+import { assert, assertEquals } from "jsr:@std/assert@1";
 import { handler } from "./index.ts";
 
 Deno.test("integration: handler uses Supabase client/PostgREST and maps grouped rows", async () => {
@@ -67,7 +67,9 @@ Deno.test("integration: handler uses Supabase client/PostgREST and maps grouped 
   );
 
   try {
-    Deno.env.set("SUPABASE_URL", `http://127.0.0.1:${server.addr.port}`);
+    const address = server.addr;
+    assert(address.transport === "tcp");
+    Deno.env.set("SUPABASE_URL", `http://127.0.0.1:${address.port}`);
     Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "test-only-service-role-key");
     Deno.env.delete("SUPABASE_SECRET_KEY");
 
