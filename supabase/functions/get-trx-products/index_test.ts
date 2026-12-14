@@ -1,5 +1,6 @@
 import { assert, assertEquals } from "jsr:@std/assert@1";
 import {
+  buildApiResponse,
   buildResponse,
   handler,
   isSalePriceActive,
@@ -161,4 +162,13 @@ Deno.test("API response contract exposes grouped card and detail variant fields"
     "effective_price", "id", "image_link", "link", "price",
     "sale_price", "sale_price_effective_date", "size",
   ].sort());
+});
+
+Deno.test("API v1 envelope reports version, count, and empty catalog correctly", () => {
+  assertEquals(buildApiResponse([]), {
+    success: true,
+    version: "v1",
+    count: 0,
+    data: [],
+  });
 });
