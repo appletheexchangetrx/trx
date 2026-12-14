@@ -148,7 +148,7 @@ export function buildResponse(products: Product[], selectedId: string | null) {
   return data;
 }
 
-if (import.meta.main) Deno.serve(async (req: Request) => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") {
     return new Response("ok", { status: 204, headers: corsHeaders });
   }
@@ -222,4 +222,6 @@ if (import.meta.main) Deno.serve(async (req: Request) => {
     console.error("GET trx_products unexpected error:", error);
     return json({ success: false, error: "Internal server error." }, 500);
   }
-});
+}
+
+if (import.meta.main) Deno.serve(handler);
