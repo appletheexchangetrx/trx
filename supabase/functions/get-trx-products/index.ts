@@ -89,6 +89,15 @@ function compareVariants(a: Product, b: Product, now: number): number {
   return parsePrice(effectivePrice(a, now)) - parsePrice(effectivePrice(b, now));
 }
 
+export function buildApiResponse(data: ReturnType<typeof buildResponse>) {
+  return {
+    success: true as const,
+    version: "v1" as const,
+    count: data.length,
+    data,
+  };
+}
+
 export function buildResponse(products: Product[], selectedId: string | null) {
   const now = Date.now();
   const groups = new Map<string, Product[]>();
@@ -213,12 +222,7 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     const grouped = buildResponse(products, selectedId);
-    return json({
-      success: true,
-      version: "v1",
-      count: grouped.length,
-      data: grouped,
-    });
+    return json(buildApiResponse(grouped));
   } catch (error) {
     console.error("GET trx_products unexpected error:", error);
     return json({ success: false, error: "Internal server error." }, 500);
