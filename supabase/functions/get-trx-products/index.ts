@@ -6,7 +6,7 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "GET, OPTIONS",
 };
 
-const PRODUCT_COLUMNS = [
+export const PRODUCT_COLUMNS = [
   "id",
   "item_group_id",
   "product_type",
@@ -17,22 +17,12 @@ const PRODUCT_COLUMNS = [
   "price",
   "description",
   "brand",
-  "currency",
   "sale_price",
   "sale_price_effective_date",
   "availability",
   "condition",
   "link",
   "additional_image_link",
-  "mpn",
-  "gtin",
-  "google_product_category",
-  "created_at",
-  "updated_at",
-  "last_synced_at",
-  "custom_label_0",
-  "custom_number_0",
-  "custom_data",
 ].join(",");
 
 type Product = Record<string, unknown> & {
