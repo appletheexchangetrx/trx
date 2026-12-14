@@ -1,0 +1,44 @@
+name: Deno Runtime Tests
+
+on:
+  push:
+    branches:
+      - "feat/get-trx-products-v1"
+    paths:
+      - "supabase/functions/get-trx-products/**"
+      - ".github/workflows/deno-runtime-tests.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "supabase/functions/get-trx-products/**"
+      - ".github/workflows/deno-runtime-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deno-runtime-tests:
+    name: Deno runtime tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Format source and tests
+        run: deno fmt supabase/functions/get-trx-products
+
+      - name: Lint
+        run: deno lint --rules-exclude=no-import-prefix,no-unversioned-import supabase/functions/get-trx-products
+
+      - name: Type check
+        run: deno check supabase/functions/get-trx-products/index.ts supabase/functions/get-trx-products/index_test.ts
+
+      - name: Runtime tests
+        run: deno test --no-check --allow-net supabase/functions/get-trx-products/index_test.ts
