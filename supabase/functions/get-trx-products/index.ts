@@ -100,7 +100,7 @@ export function buildResponse(products: Product[], selectedId: string | null) {
     groups.set(groupKey, group);
   }
 
-  const data = Array.from(groups.entries()).map(([groupKey, variants]) => {
+  const data = Array.from(groups.values()).map((variants) => {
     const sorted = [...variants].sort((a, b) => compareVariants(a, b, now));
     const cardVariant = sorted[0];
     const groupProduct = variants[0];
