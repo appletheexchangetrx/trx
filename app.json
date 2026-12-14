@@ -174,7 +174,7 @@
       "component": "ProductDetailPage"
     },
     {
-      "path": "/products?item_group_id=:item_group_id&variantsId=:variantsId",
+      "path": "/products?item_group_id=:item_group_id&id=:variantsId",
       "name": "Product Detail Variant",
       "component": "ProductDetailPage"
     },
@@ -373,8 +373,8 @@
   },
   "businessRules": {
     "productAvailability": {
-      "source": "api.products.data[].productdetailpage.availability",
-      "behavior": "Use the backend-provided availability value without assuming an enum not defined by the Edge Function."
+      "source": "api.products.data[].productdetailpage.variants[].availability",
+      "behavior": "Use backend-provided availability values from each variant without assuming an enum."
     },
     "pricing": {
       "displaySalePrice": true,
@@ -405,7 +405,9 @@
       "sizeSource": "variant.size",
       "selectionFlow": "Color → Size → matching variants[].id",
       "combinationRule": "Only use existing variants[] entries; do not synthesize color-size combinations.",
-      "selectedVariantSource": "productdetailpage.selected_variant_id when present; otherwise frontend selection"
+      "selectedVariantSource": "productdetailpage.selected_variant_id when present; otherwise frontend selection",
+      "backendLinkFormat": "/products?item_group_id=<item_group_id>&id=<id>",
+      "backendLinkSource": "API selected variant id"
     },
     "search": {
       "mode": "client-side",
@@ -478,11 +480,9 @@
     "Only item_group_id and id are supported API filters",
     "Do not send explicitly unsupported API query parameters",
     "Do not send duplicate query parameters",
-    "Unknown query parameters are not used as product filters",
     "Search must be client-side and must not send title as an API search parameter",
     "Filtering must be client-side unless using the supported item_group_id or id API parameters",
     "Use backend-provided availability values without inventing availability enums",
-    "Use the backend-provided variant link when navigating from a variant",
     "Variant selection flow is Color → Size → selected variant.id",
     "Only sizes belonging to the selected color variant combination are selectable",
     "Unavailable Color + Size combinations must be disabled",
@@ -497,6 +497,9 @@
     "A query id identifies the initially selected variant and does not remove other variants from the response.",
     "Unknown query parameters are rejected with HTTP 400.",
     "Duplicate query parameters are rejected with HTTP 400.",
-    "effective_price uses sale_price only while sale_price_effective_date is valid; otherwise it uses price."
+    "effective_price uses sale_price only while sale_price_effective_date is valid; otherwise it uses price.",
+    "Unknown query parameters must be rejected with HTTP 400.",
+    "Product availability is read from productdetailpage.variants[].availability.",
+    "The product detail route uses id as the variant query parameter."
   ]
 }
