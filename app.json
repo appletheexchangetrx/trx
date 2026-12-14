@@ -174,7 +174,7 @@
       "component": "ProductDetailPage"
     },
     {
-      "path": "/products?item_group_id=:item_group_id&id=:variantsId",
+      "path": "/products?item_group_id=:item_group_id&id=:id",
       "name": "Product Detail Variant",
       "component": "ProductDetailPage"
     },
@@ -303,7 +303,8 @@
         "product_type",
         "custom_label_0",
         "custom_label_1",
-        "custom_label_2"
+        "custom_label_2",
+        "effective_price"
       ],
       "actions": [
         "viewDetail",
@@ -325,7 +326,10 @@
         "id",
         "color",
         "size",
-        "availability"
+        "availability",
+        "price",
+        "sale_price",
+        "effective_price"
       ]
     },
     "AddToCartButton": {
@@ -377,9 +381,9 @@
       "behavior": "Use backend-provided availability values from each variant without assuming an enum."
     },
     "pricing": {
-      "displaySalePrice": true,
+      "displaySalePrice": "Only when sale_price is active according to sale_price_effective_date; render effective_price as the authoritative current price.",
       "effectivePrice": "sale_price only when sale_price_effective_date is currently valid; otherwise price",
-      "fallbackPrice": "price"
+      "fallbackPrice": "effective_price (provided by the API); price is the original-price field."
     },
     "cart": {
       "minimumQuantity": 1,
@@ -474,7 +478,6 @@
     "Product detail must use data[].productdetailpage",
     "Variants must use data[].productdetailpage.variants",
     "Product card selection follows the Edge Function lowest effective price rule",
-    "Effective price is sale_price when present, otherwise price",
     "Product detail requires item_group_id",
     "id may only be sent together with item_group_id",
     "Only item_group_id and id are supported API filters",
@@ -500,6 +503,7 @@
     "effective_price uses sale_price only while sale_price_effective_date is valid; otherwise it uses price.",
     "Unknown query parameters must be rejected with HTTP 400.",
     "Product availability is read from productdetailpage.variants[].availability.",
-    "The product detail route uses id as the variant query parameter."
+    "The product detail route uses id as the variant query parameter.",
+    "Render effective_price as the authoritative current price; show sale_price as a promotion only when the sale period is active."
   ]
 }
