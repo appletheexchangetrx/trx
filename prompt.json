@@ -1,0 +1,618 @@
+{
+  "prompt": {
+    "name": "TRX Online Store - Gemini Canvas Implementation Prompt",
+    "version": "2.0.0",
+    "language": "English",
+    "target": "Gemini Canvas",
+    "workflow": "automatic",
+    "purpose": "Build the TRX Online Store frontend based on the existing app.json blueprint, using verified Supabase production configuration as the source of truth for backend integration."
+  },
+  "sourceOfTruth": {
+    "priority": [
+      {
+        "source": "Supabase Production",
+        "authority": "Database schema, deployed Edge Functions, API behavior, RLS policies, and backend capabilities."
+      },
+      {
+        "source": "app.json",
+        "authority": "Application identity, features, pages, navigation, design direction, and intended frontend behavior."
+      },
+      {
+        "source": "User Decisions",
+        "authority": "Explicit overrides and implementation constraints specified in this prompt."
+      }
+    ],
+    "rules": [
+      "Never assume an API contract is deployed merely because it is described in app.json.",
+      "Never invent database columns, API fields, endpoints, authentication capabilities, or backend behavior.",
+      "When Supabase production conflicts with app.json, preserve app.json and report the conflict.",
+      "Do not silently modify the database or Edge Functions to make the blueprint appear compatible.",
+      "Clearly distinguish verified production behavior from proposed or intended behavior."
+    ]
+  },
+  "immutableFiles": {
+    "app.json": {
+      "action": "preserve",
+      "editable": false,
+      "rules": [
+        "Read app.json as the application blueprint.",
+        "Do not edit, overwrite, regenerate, or replace app.json.",
+        "Do not change its contents to resolve backend mismatches.",
+        "Apply explicit user decisions in this prompt as implementation overrides without modifying app.json."
+      ]
+    }
+  },
+  "project": {
+    "repository": "https://github.com/trxapps/trx",
+    "application": "Apple Store Malaysia",
+    "platform": "Web",
+    "framework": "React + Vite + TypeScript",
+    "designTarget": "Mobile-first",
+    "maxWidth": "500px",
+    "backend": "Supabase",
+    "deployment": "GitHub Pages compatible"
+  },
+  "userDecisions": {
+    "auditHandling": "preserve",
+    "canvasWorkflow": "automatic",
+    "routing": {
+      "strategy": "hash",
+      "library": "react-router-dom",
+      "router": "HashRouter",
+      "doNotUse": [
+        "Reach Router",
+        "BrowserRouter"
+      ]
+    },
+    "storage": {
+      "cart": "localStorage",
+      "profile": "localStorage",
+      "checkoutDraft": "localStorage",
+      "guestSessionKey": "localStorage",
+      "localOrderSummaries": "localStorage"
+    },
+    "pwa": {
+      "enabled": false,
+      "status": "deferred",
+      "override": "This explicit user decision overrides app.json PWA feature settings for this implementation.",
+      "prohibited": [
+        "Do not enable service workers.",
+        "Do not add offline caching.",
+        "Do not add installation prompts.",
+        "Do not activate PWA functionality.",
+        "Do not change app.json."
+      ]
+    },
+    "authentication": {
+      "enabled": false,
+      "customerAccount": false,
+      "passwordStorage": false
+    }
+  },
+  "supabase": {
+    "environment": "production",
+    "projectRef": "axednjikcambzbkxyqpp",
+    "projectUrl": "https://axednjikcambzbkxyqpp.supabase.co",
+    "region": "ap-southeast-1",
+    "developmentBranch": false,
+    "sourceOfTruth": true,
+    "security": {
+      "serviceRoleKey": "server-only",
+      "secretKey": "server-only",
+      "frontendMustNotContainSecrets": true,
+      "directCustomerTableCrud": false,
+      "directOrderTableCrud": false,
+      "directOrderItemTableCrud": false
+    }
+  },
+  "database": {
+    "verifiedTables": {
+      "trx_products": {
+        "purpose": "Product catalogue",
+        "primaryIdentifier": {
+          "column": "id",
+          "type": "text"
+        },
+        "verifiedColumns": [
+          "id",
+          "item_group_id",
+          "product_type",
+          "title",
+          "description",
+          "brand",
+          "color",
+          "image_link",
+          "additional_image_link",
+          "size",
+          "price",
+          "sale_price",
+          "sale_price_effective_date",
+          "availability",
+          "condition",
+          "link",
+          "google_product_category",
+          "fb_product_category",
+          "gtin",
+          "mpn",
+          "custom_label_0",
+          "custom_label_1",
+          "custom_label_2",
+          "custom_label_3",
+          "custom_label_4",
+          "quantity_to_sell_on_facebook",
+          "created_at",
+          "updated_at",
+          "last_synced_at"
+        ],
+        "importantTypes": {
+          "id": "text",
+          "item_group_id": "text",
+          "price": "numeric",
+          "sale_price": "numeric",
+          "sale_price_effective_date": "text",
+          "additional_image_link": "jsonb"
+        },
+        "notPresent": [
+          "currency",
+          "custom_number_0",
+          "custom_data"
+        ]
+      },
+      "trx_customers": {
+        "purpose": "Customer records",
+        "verifiedColumns": [
+          "id",
+          "name",
+          "phone",
+          "email",
+          "address",
+          "created_at",
+          "updated_at"
+        ],
+        "passwordColumn": false,
+        "frontendDirectCrud": false
+      },
+      "trx_orders": {
+        "purpose": "Order records",
+        "verifiedColumns": [
+          "id",
+          "order_number",
+          "customer_id",
+          "guest_session_id",
+          "status",
+          "payment_status",
+          "payment_method",
+          "subtotal",
+          "shipping_cost",
+          "discount_amount",
+          "total_amount",
+          "shipping_name",
+          "shipping_phone",
+          "shipping_address",
+          "notes",
+          "created_at",
+          "updated_at"
+        ],
+        "frontendDirectCrud": false
+      },
+      "trx_order_items": {
+        "purpose": "Order line items",
+        "verifiedColumns": [
+          "id",
+          "order_id",
+          "product_id",
+          "product_title",
+          "product_image",
+          "product_color",
+          "product_size",
+          "quantity",
+          "unit_price",
+          "line_total",
+          "created_at"
+        ],
+        "frontendDirectCrud": false
+      },
+      "guest_sessions": {
+        "purpose": "Guest checkout sessions",
+        "verifiedColumns": [
+          "id",
+          "session_key",
+          "last_active_at",
+          "metadata",
+          "created_at"
+        ]
+      },
+      "app_products": {
+        "purpose": "Separate legacy product source used by app-get-products",
+        "useForTrxCatalogue": false
+      }
+    },
+    "schemaRules": [
+      "Use only verified trx_products columns for the TRX product catalogue.",
+      "Do not assume trx_products has the same schema as app_products.",
+      "Do not assume product IDs are UUIDs; trx_products.id is text.",
+      "Do not assume additional_image_link is a string; it is jsonb.",
+      "Do not add missing columns or alter database schema."
+    ]
+  },
+  "api": {
+    "baseUrl": "https://axednjikcambzbkxyqpp.supabase.co/functions/v1",
+    "verifiedProductionFunctions": {
+      "get-trx-products": {
+        "status": "ACTIVE",
+        "version": 31,
+        "verifyJwt": false,
+        "method": "GET",
+        "path": "/get-trx-products",
+        "databaseTable": "trx_products",
+        "actualResponse": {
+          "success": true,
+          "count": 0,
+          "data": []
+        },
+        "actualDataShape": "Flat product rows",
+        "actualBehavior": [
+          "Selects all columns from trx_products.",
+          "Orders by created_at descending.",
+          "Does not implement item_group_id filtering.",
+          "Does not implement id variant selection.",
+          "Does not group products into card and productdetailpage objects."
+        ],
+        "blueprintMismatch": true,
+        "integrationStatus": "BLOCKED_PENDING_CONTRACT_RESOLUTION"
+      },
+      "trx-products": {
+        "status": "ACTIVE",
+        "version": 2,
+        "verifyJwt": false,
+        "method": "GET",
+        "path": "/trx-products",
+        "databaseTable": "trx_products",
+        "actualResponse": "Raw array of product rows",
+        "supportedQueryParameters": [
+          "limit",
+          "offset",
+          "search"
+        ],
+        "note": "This is a separate endpoint and must not silently replace get-trx-products."
+      },
+      "app-get-products": {
+        "status": "ACTIVE",
+        "version": 11,
+        "verifyJwt": false,
+        "method": "GET",
+        "path": "/app-get-products",
+        "databaseTable": "app_products",
+        "actualResponse": "Array of grouped products with variants",
+        "supportedQueryParameters": [
+          "limit",
+          "offset",
+          "product_type",
+          "item_group_id",
+          "q"
+        ],
+        "note": "This endpoint reads app_products, not trx_products. It is not the production TRX catalogue contract."
+      },
+      "trx-orders": {
+        "status": "ACTIVE",
+        "version": 2,
+        "verifyJwt": false,
+        "method": "POST",
+        "path": "/trx-orders",
+        "databaseTables": [
+          "guest_sessions",
+          "trx_products",
+          "trx_orders",
+          "trx_order_items"
+        ],
+        "integrationStatus": "AVAILABLE_WITH_LIMITATIONS"
+      }
+    },
+    "productContract": {
+      "blueprintExpected": {
+        "version": 1,
+        "grouping": "item_group_id",
+        "response": {
+          "data": [
+            {
+              "card": {},
+              "productdetailpage": {}
+            }
+          ]
+        },
+        "queryParameters": [
+          "item_group_id",
+          "id"
+        ]
+      },
+      "productionActual": {
+        "version": 31,
+        "grouping": false,
+        "response": "success, count, data containing flat rows",
+        "queryParameters": "No item_group_id or id filtering implemented"
+      },
+      "rules": [
+        "Do not treat the blueprintExpected contract as deployed.",
+        "Do not fabricate card or productdetailpage fields.",
+        "Do not silently implement an adapter that assumes an unverified response shape.",
+        "Keep product API integration isolated behind a service and typed adapter boundary.",
+        "The product catalogue integration remains blocked until the contract is explicitly resolved.",
+        "Continue independent frontend layout and component work where mock data is clearly labeled."
+      ]
+    },
+    "orderContract": {
+      "method": "POST",
+      "endpoint": "/trx-orders",
+      "request": {
+        "session_key": "string",
+        "shipping": {
+          "name": "string",
+          "phone": "string",
+          "address": "string",
+          "notes": "optional string or null"
+        },
+        "payment_method": "string",
+        "items": [
+          {
+            "product_id": "string",
+            "quantity": "integer",
+            "color": "optional string or null",
+            "size": "optional string or null"
+          }
+        ],
+        "idempotency_key": "optional string or null",
+        "customer": "optional object; currently not persisted by the function"
+      },
+      "validation": {
+        "session_key": "required",
+        "payment_method": "required",
+        "items": "1 to 50 items",
+        "quantity": "integer from 1 to 99",
+        "shipping.name": "required",
+        "shipping.phone": "required",
+        "shipping.address": "required"
+      },
+      "response": {
+        "order": "Created order summary",
+        "items": "Calculated order items",
+        "simulated_payment": true,
+        "message": "TRX order created successfully"
+      },
+      "knownLimitations": [
+        "Payment is simulated; no payment gateway is integrated.",
+        "customer payload is not persisted.",
+        "customer_id is currently inserted as null.",
+        "idempotency_key is accepted but not enforced.",
+        "No GET order history endpoint was verified.",
+        "Sale price is selected using sale_price ?? price without checking sale_price_effective_date.",
+        "Shipping cost is currently 30000 when payment_method equals express; otherwise 15000."
+      ],
+      "frontendRules": [
+        "Treat backend response as the result of order submission.",
+        "Do not claim payment has been completed.",
+        "Do not claim customer records have been created.",
+        "Do not claim server-side order history retrieval exists.",
+        "Do not calculate a trusted final order total exclusively in the browser.",
+        "Clearly disclose that the current backend pricing behavior does not enforce the sale-price validity period."
+      ]
+    }
+  },
+  "businessRules": {
+    "productPrice": {
+      "intendedRule": "Use sale_price only when sale_price_effective_date is valid and current; otherwise use price.",
+      "productionLimitation": "trx-orders currently does not enforce this validity rule.",
+      "frontendDisplay": "Display prices according to the verified catalogue data and clearly isolate the price calculation logic.",
+      "checkout": "Do not claim the backend currently guarantees the intended sale-price rule."
+    },
+    "availability": {
+      "source": "Supabase product data",
+      "unavailableValuesHandledByBackend": [
+        "out of stock",
+        "discontinued"
+      ]
+    },
+    "shipping": {
+      "source": "Current trx-orders backend behavior",
+      "standardCost": 15000,
+      "expressCost": 30000,
+      "currency": "MYR",
+      "note": "These values describe current function behavior, not a permanent shipping policy."
+    },
+    "payment": {
+      "status": "simulated",
+      "realPaymentGateway": false
+    }
+  },
+  "frontend": {
+    "routing": {
+      "implementation": "HashRouter",
+      "routes": [
+        "/",
+        "/products",
+        "/cart",
+        "/checkout",
+        "/profile"
+      ],
+      "productDetail": "/products?item_group_id=:item_group_id",
+      "productVariant": "/products?item_group_id=:item_group_id&id=:id",
+      "rules": [
+        "Use React Router HashRouter.",
+        "Use query parameters inside the hash route.",
+        "Use React Router useSearchParams or equivalent hash-aware parsing.",
+        "Do not read product query parameters from the outer window.location.search.",
+        "Ensure direct navigation and refresh work on static hosting."
+      ]
+    },
+    "pages": [
+      "Home",
+      "Products",
+      "Product Detail",
+      "Cart",
+      "Checkout",
+      "Profile"
+    ],
+    "state": {
+      "cart": "localStorage",
+      "profile": "localStorage",
+      "checkoutDraft": "localStorage",
+      "guestSessionKey": "localStorage",
+      "localOrderSummaries": "localStorage",
+      "catalogue": "Supabase Edge Function through isolated API service"
+    },
+    "profile": {
+      "mode": "Local browser profile",
+      "authentication": false,
+      "databaseAccount": false,
+      "orderHistory": "Local summaries only",
+      "rules": [
+        "Do not represent local profile data as a Supabase customer account.",
+        "Do not claim that local order summaries are complete server order history.",
+        "Do not store passwords or authentication secrets.",
+        "Do not call app-users or app-orders as a substitute for verified TRX customer functionality."
+      ]
+    },
+    "checkout": {
+      "mode": "Guest checkout",
+      "draftStorage": "localStorage",
+      "submissionEndpoint": "/trx-orders",
+      "rules": [
+        "Persist checkout draft locally.",
+        "Create and retain a guest session key locally.",
+        "Submit orders only through the verified Edge Function.",
+        "Save a local order summary only after a successful backend response.",
+        "Do not save failed submissions as completed orders.",
+        "Do not expose service role or secret keys."
+      ]
+    },
+    "design": {
+      "direction": "Apple-inspired minimal storefront",
+      "maxWidth": "500px",
+      "responsive": true,
+      "pwa": false
+    }
+  },
+  "securityAudit": {
+    "verifiedFindings": [
+      {
+        "tables": [
+          "trx_products",
+          "trx_customers",
+          "trx_orders",
+          "trx_order_items"
+        ],
+        "finding": "Public CRUD policies exist for anon and authenticated roles.",
+        "risk": "Public access policy requires security review."
+      }
+    ],
+    "mandatoryFrontendRules": [
+      "Never perform direct CRUD against trx_customers.",
+      "Never perform direct CRUD against trx_orders.",
+      "Never perform direct CRUD against trx_order_items.",
+      "Use verified Edge Functions for permitted backend operations.",
+      "Never expose service_role or secret keys in frontend source, environment variables shipped to the browser, or build artifacts.",
+      "Do not assume verify_jwt=false means an endpoint is safe for unrestricted use."
+    ],
+    "scope": "Report security findings. Do not modify RLS policies or database permissions."
+  },
+  "implementationWorkflow": {
+    "mode": "automatic",
+    "phases": [
+      {
+        "phase": 1,
+        "name": "Blueprint Analysis",
+        "tasks": [
+          "Read app.json completely.",
+          "Map all pages, features, components, routes, and design requirements.",
+          "Preserve app.json unchanged."
+        ]
+      },
+      {
+        "phase": 2,
+        "name": "Supabase Contract Alignment",
+        "tasks": [
+          "Use the verified production database schema and deployed function behavior in this prompt.",
+          "Separate actual production contracts from blueprint expectations.",
+          "Document all mismatches and blockers.",
+          "Do not invent missing contracts."
+        ]
+      },
+      {
+        "phase": 3,
+        "name": "Frontend Architecture",
+        "tasks": [
+          "Define React, Vite, and TypeScript architecture.",
+          "Configure HashRouter.",
+          "Define API service boundaries and TypeScript interfaces.",
+          "Implement localStorage state boundaries.",
+          "Keep PWA disabled."
+        ]
+      },
+      {
+        "phase": 4,
+        "name": "UI Implementation",
+        "tasks": [
+          "Build pages and reusable components.",
+          "Use clearly labeled mock data where production API integration is blocked.",
+          "Keep backend integration isolated from UI components.",
+          "Preserve mobile-first design and maximum width."
+        ]
+      },
+      {
+        "phase": 5,
+        "name": "Integration and Validation",
+        "tasks": [
+          "Validate request and response handling against verified production behavior.",
+          "Test HashRouter navigation and refresh behavior.",
+          "Test localStorage persistence and recovery.",
+          "Test checkout validation and error handling.",
+          "Do not mark blocked API integration as complete."
+        ]
+      },
+      {
+        "phase": 6,
+        "name": "Final Report",
+        "tasks": [
+          "Report completed work.",
+          "Report unimplemented or blocked functionality.",
+          "List API and schema mismatches.",
+          "List security concerns.",
+          "Report test results and remaining risks."
+        ]
+      }
+    ],
+    "automaticExecutionRules": [
+      "Proceed through independent phases automatically without asking for approval at every phase.",
+      "Do not stop UI work merely because a backend integration is blocked.",
+      "Do not bypass blockers using invented API behavior.",
+      "Do not perform destructive or externally impactful actions.",
+      "Do not merge, deploy, modify production data, or change Supabase configuration."
+    ]
+  },
+  "repositorySafety": {
+    "appJson": "READ_ONLY",
+    "mainBranch": "DO_NOT_MODIFY",
+    "supabaseProduction": "READ_ONLY",
+    "databaseSchemaChanges": false,
+    "edgeFunctionDeployment": false,
+    "rlsPolicyChanges": false,
+    "productionDataChanges": false,
+    "gitMerge": false,
+    "deployment": false
+  },
+  "acceptanceCriteria": [
+    "app.json remains byte-for-byte unchanged.",
+    "Supabase production is treated as the backend source of truth.",
+    "No invented database columns or API capabilities are used.",
+    "HashRouter works with product query parameters inside hash routes.",
+    "Cart, profile, checkout draft, guest session, and local order summaries use localStorage.",
+    "PWA remains disabled.",
+    "No customer authentication or password storage is introduced.",
+    "Product API mismatch is explicitly documented and remains isolated until resolved.",
+    "Checkout behavior accurately reflects trx-orders limitations.",
+    "No direct frontend CRUD is performed on customer or order tables.",
+    "No service role or secret key is exposed.",
+    "No GitHub main, Supabase schema, Edge Function, RLS policy, or production data is modified.",
+    "Final report distinguishes implemented, verified, mocked, and blocked functionality."
+  ],
+  "finalInstruction": "Build the frontend using app.json as an immutable application blueprint and verified Supabase production as the sole source of truth for backend contracts. Follow the explicit user decisions in this prompt. Execute independent workflow phases automatically. Never fabricate backend capabilities, silently change contracts, or modify protected resources. Clearly report every blocker and limitation."
+}
