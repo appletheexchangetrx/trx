@@ -104,7 +104,6 @@ export function buildResponse(products: Product[], selectedId: string | null) {
     const sorted = [...variants].sort((a, b) => compareVariants(a, b, now));
     const cardVariant = sorted[0];
     const groupProduct = variants[0];
-    const itemGroupId = groupProduct.item_group_id ?? groupKey;
 
     return {
       card: {
