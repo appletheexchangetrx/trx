@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   deno-runtime-tests:
-    name: Deno runtime tests
+    name: Deno runtime and HTTP integration tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,13 +32,13 @@ jobs:
           deno-version: v2.x
 
       - name: Format source and tests
-        run: deno fmt supabase/functions/get-trx-products
+        run: deno fmt --check supabase/functions/get-trx-products
 
       - name: Lint
         run: deno lint --rules-exclude=no-import-prefix,no-unversioned-import supabase/functions/get-trx-products
 
       - name: Type check
-        run: deno check supabase/functions/get-trx-products/index.ts supabase/functions/get-trx-products/index_test.ts
+        run: deno check supabase/functions/get-trx-products/index.ts supabase/functions/get-trx-products/index_test.ts supabase/functions/get-trx-products/integration_test.ts
 
-      - name: Runtime tests
-        run: deno test --no-check --allow-net supabase/functions/get-trx-products/index_test.ts
+      - name: Unit and HTTP integration tests
+        run: deno test --no-check --allow-net --allow-env supabase/functions/get-trx-products
