@@ -3,7 +3,7 @@ name: Deno Runtime Tests
 on:
   push:
     branches:
-      - "feat/get-trx-products-v1"
+      - main
     paths:
       - "supabase/functions/get-trx-products/**"
       - ".github/workflows/deno-runtime-tests.yml"

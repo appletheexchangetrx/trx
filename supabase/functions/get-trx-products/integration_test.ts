@@ -97,6 +97,10 @@ Deno.test("integration: handler uses Supabase client/PostgREST and maps grouped 
     assertEquals(postgrestRequest.method, "GET");
     assertEquals(requestUrl.pathname, "/rest/v1/trx_products");
     assertEquals(requestUrl.searchParams.get("item_group_id"), "eq.group-1");
+    assertEquals(
+      requestUrl.searchParams.get("select"),
+      "id,item_group_id,product_type,title,color,image_link,size,price,description,brand,sale_price,sale_price_effective_date,availability,condition,link,additional_image_link",
+    );
     assertEquals(requestUrl.searchParams.get("order"), "created_at.desc");
     assertEquals(postgrestRequest.apikey, "test-only-service-role-key");
     assertEquals(
