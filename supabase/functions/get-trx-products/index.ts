@@ -57,6 +57,7 @@ export function parsePrice(value: unknown): number {
 
   // Supports numeric values and feed strings such as "MYR 1,299.00".
   const normalized = value.replace(/[^0-9,.-]/g, "").replace(/,(?=.*\.)/g, "").replace(/,/g, "");
+  if (!/[0-9]/.test(normalized)) return Number.POSITIVE_INFINITY;
   const parsed = Number(normalized);
   return Number.isFinite(parsed) ? parsed : Number.POSITIVE_INFINITY;
 }
@@ -150,7 +151,7 @@ export function buildResponse(products: Product[], selectedId: string | null) {
 
 export async function handler(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") {
-    return new Response("ok", { status: 204, headers: corsHeaders });
+    return new Response(null, { status: 204, headers: corsHeaders });
   }
 
   if (req.method !== "GET") {
