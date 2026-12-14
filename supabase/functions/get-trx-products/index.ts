@@ -206,7 +206,7 @@ if (import.meta.main) Deno.serve(async (req: Request) => {
       return json({ success: false, error: "Unable to retrieve TRX products." }, 500);
     }
 
-    const products = (rows ?? []) as Product[];
+    const products = (rows ?? []) as unknown as Product[];
     if (selectedId && !products.some((product) => product.id === selectedId)) {
       return invalidQuery("id does not belong to the requested item_group_id.");
     }
