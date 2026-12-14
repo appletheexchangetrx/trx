@@ -52,7 +52,7 @@ function invalidQuery(message: string) {
   return json({ success: false, error: message }, 400);
 }
 
-function parsePrice(value: unknown): number {
+export function parsePrice(value: unknown): number {
   if (typeof value === "number" && Number.isFinite(value)) return value;
   if (typeof value !== "string") return Number.POSITIVE_INFINITY;
 
@@ -62,7 +62,7 @@ function parsePrice(value: unknown): number {
   return Number.isFinite(parsed) ? parsed : Number.POSITIVE_INFINITY;
 }
 
-function isSalePriceActive(value: unknown, now: number): boolean {
+export function isSalePriceActive(value: unknown, now: number): boolean {
   if (typeof value !== "string" || !value.trim()) return false;
 
   // Meta feed format: "start/end", with ISO-8601 timestamps.
@@ -89,7 +89,7 @@ function compareVariants(a: Product, b: Product, now: number): number {
   return parsePrice(effectivePrice(a, now)) - parsePrice(effectivePrice(b, now));
 }
 
-function buildResponse(products: Product[], selectedId: string | null) {
+export function buildResponse(products: Product[], selectedId: string | null) {
   const now = Date.now();
   const groups = new Map<string, Product[]>();
 
@@ -150,7 +150,7 @@ function buildResponse(products: Product[], selectedId: string | null) {
   return data;
 }
 
-Deno.serve(async (req: Request) => {
+if (import.meta.main) Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { status: 204, headers: corsHeaders });
   }
