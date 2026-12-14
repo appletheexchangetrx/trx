@@ -38,7 +38,7 @@ jobs:
         run: deno lint --rules-exclude=no-import-prefix,no-unversioned-import supabase/functions/get-trx-products
 
       - name: Type check
-        run: deno check --allow-net supabase/functions/get-trx-products/index.ts supabase/functions/get-trx-products/index_test.ts
+        run: deno check supabase/functions/get-trx-products/index.ts supabase/functions/get-trx-products/index_test.ts
 
       - name: Runtime tests
         run: deno test --allow-net --no-check=false supabase/functions/get-trx-products/index_test.ts
