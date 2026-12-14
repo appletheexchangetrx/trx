@@ -47,12 +47,17 @@ Deno.test("integration: handler uses Supabase client/PostgREST and maps grouped 
     },
   ];
 
-  const requests: Request[] = [];
+  const requests: Array<{ method: string; url: string; apikey: string | null; authorization: string | null }> = [];
   const server = Deno.serve(
     { hostname: "127.0.0.1", port: 0, onListen: () => {} },
     (request) => {
-      requests.push(request);
       const url = new URL(request.url);
+      requests.push({
+        method: request.method,
+        url: request.url,
+        apikey: request.headers.get("apikey"),
+        authorization: request.headers.get("authorization"),
+      });
       if (url.pathname !== "/rest/v1/trx_products") {
         return new Response("not found", { status: 404 });
       }
@@ -93,9 +98,9 @@ Deno.test("integration: handler uses Supabase client/PostgREST and maps grouped 
     assertEquals(requestUrl.pathname, "/rest/v1/trx_products");
     assertEquals(requestUrl.searchParams.get("item_group_id"), "eq.group-1");
     assertEquals(requestUrl.searchParams.get("order"), "created_at.desc");
-    assertEquals(postgrestRequest.headers.get("apikey"), "test-only-service-role-key");
+    assertEquals(postgrestRequest.apikey, "test-only-service-role-key");
     assertEquals(
-      postgrestRequest.headers.get("authorization"),
+      postgrestRequest.authorization,
       "Bearer test-only-service-role-key",
     );
 
