@@ -3,7 +3,7 @@ name: Deno Runtime Tests
 on:
   push:
     branches:
-      - "feat/get-trx-products-v1"
+      - main
     paths:
       - "supabase/functions/get-trx-products/**"
       - ".github/workflows/deno-runtime-tests.yml"
@@ -31,8 +31,8 @@ jobs:
         with:
           deno-version: v2.x
 
-      - name: Format source and tests
-        run: deno fmt supabase/functions/get-trx-products
+      - name: Check formatting
+        run: deno fmt --check supabase/functions/get-trx-products
 
       - name: Lint
         run: deno lint --rules-exclude=no-import-prefix,no-unversioned-import supabase/functions/get-trx-products
