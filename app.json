@@ -63,7 +63,8 @@
             "type": "string",
             "required": false,
             "requires": "item_group_id",
-            "description": "Filter specific product variant"
+            "description": "Identify the initially selected variant within the requested product group; all group variants remain in the response.",
+            "role": "selected_variant"
           }
         },
         "queryRules": {
@@ -75,12 +76,12 @@
           "duplicateParameter": "invalid",
           "idWithoutItemGroupId": "invalid",
           "unknownParameters": "invalid",
-          "emptyParameter": "invalid"
+          "emptyParameter": "invalid",
+          "idRole": "Selected variant identifier; does not filter other variants from the response."
         },
         "errors": {
           "invalidQuery": {
             "status": 400,
-            "code": "INVALID_QUERY",
             "response": {
               "success": false,
               "error": "string"
@@ -88,7 +89,6 @@
           },
           "methodNotAllowed": {
             "status": 405,
-            "code": "METHOD_NOT_ALLOWED",
             "response": {
               "success": false,
               "error": "string"
@@ -96,7 +96,6 @@
           },
           "serverConfigError": {
             "status": 500,
-            "code": "SERVER_CONFIG_ERROR",
             "response": {
               "success": false,
               "error": "string"
@@ -104,7 +103,6 @@
           },
           "databaseError": {
             "status": 500,
-            "code": "DATABASE_ERROR",
             "response": {
               "success": false,
               "error": "string"
@@ -128,7 +126,7 @@
     "cardSelection": {
       "rule": "lowest effective price",
       "effectivePrice": "sale_price only when valid within sale_price_effective_date; otherwise price",
-      "imageSource": "selected lowest-effective-price variant image_link"
+      "imageSource": "image_link from the variant with the lowest effective_price"
     }
   },
   "database": {
@@ -301,9 +299,6 @@
         "price",
         "sale_price",
         "product_type",
-        "custom_label_0",
-        "custom_label_1",
-        "custom_label_2",
         "effective_price"
       ],
       "actions": [
@@ -396,7 +391,8 @@
         ],
         "optional": [
           "id"
-        ]
+        ],
+        "idMeaning": "Initial selected variant; all variants in the group are returned."
       },
       "apiExamples": {
         "product": "/get-trx-products?item_group_id=<item_group_id>",
@@ -422,9 +418,9 @@
       "mode": "client-side",
       "source": "api.products.data[].card",
       "apiFilterParameters": [
-        "item_group_id",
-        "id"
-      ]
+        "item_group_id"
+      ],
+      "selectedVariantParameter": "id"
     }
   },
   "theme": {
