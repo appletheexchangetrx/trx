@@ -210,7 +210,7 @@ Deno.serve(async (req: Request) => {
 
     const products = (rows ?? []) as Product[];
     if (selectedId && !products.some((product) => product.id === selectedId)) {
-      return json({ success: true, version: "v1", count: 0, data: [] });
+      return invalidQuery("id does not belong to the requested item_group_id.");
     }
 
     const grouped = buildResponse(products, selectedId);
